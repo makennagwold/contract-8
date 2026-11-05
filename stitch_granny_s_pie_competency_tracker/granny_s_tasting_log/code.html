@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-surface" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>Granny's Apple Pie - Competency Tracker</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-background": "#241910", "on-primary-fixed": "#40000d", "on-secondary-container": "#703f00", "error": "#ba1a1a", "secondary-fixed-dim": "#ffb872", "tertiary-fixed": "#c9ebcd", "secondary-container": "#fda951", "tertiary": "#1e3b26", "surface-tint": "#a43946", "on-secondary-fixed-variant": "#6a3b00", "on-tertiary-fixed": "#04210e", "surface-variant": "#f4dfce", "surface-container-highest": "#f4dfce", "secondary": "#8b5000", "surface": "#fff8f5", "primary-container": "#8b2635", "surface-dim": "#ebd6c6", "on-primary-fixed-variant": "#842131", "tertiary-container": "#35523c", "surface-container-high": "#fae4d4", "on-error-container": "#93000a", "on-tertiary-container": "#a3c4a8", "on-secondary-fixed": "#2d1600", "primary-fixed-dim": "#ffb2b6", "on-primary-container": "#ffa3a9", "primary-fixed": "#ffdadb", "on-secondary": "#ffffff", "surface-container": "#ffeada", "surface-container-low": "#fff1e8", "on-error": "#ffffff", "tertiary-fixed-dim": "#aecfb2", "background": "#fff8f5", "outline": "#897172", "inverse-primary": "#ffb2b6", "on-tertiary-fixed-variant": "#304d37", "inverse-surface": "#3a2e23", "inverse-on-surface": "#ffeee1", "outline-variant": "#ddc0c0", "surface-bright": "#fff8f5", "on-surface": "#241910", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-primary": "#ffffff", "primary": "#6c0c20", "on-tertiary": "#ffffff", "secondary-fixed": "#ffdcbf", "on-surface-variant": "#564242" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin": "2rem", "space-md": "1rem", "margin-mobile": "1rem", "space-sm": "0.5rem", "space-xl": "2.5rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "gutter-mobile": "1rem", "gutter": "1.5rem" }, fontFamily: { "label-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Playfair Display"], "headline-sm": ["Playfair Display"], "body-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-lg": ["Playfair Display"], "label-sm": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Playfair Display"], "headline-xl": ["Playfair Display"], "title-md": ["Plus Jakarta Sans"], "headline-md": ["Playfair Display"] }, fontSize: { "label-md": ["12px", { lineHeight: "16px", fontWeight: "600" }], "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }], "headline-xl-mobile": ["32px", { lineHeight: "40px", fontWeight: "700" }], "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }], "body-sm": ["12px", { lineHeight: "18px", fontWeight: "400" }], "body-md": ["14px", { lineHeight: "22px", fontWeight: "400" }], "body-lg": ["16px", { lineHeight: "26px", fontWeight: "400" }], "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "600" }], "label-sm": ["10px", { lineHeight: "14px", fontWeight: "700" }], "headline-lg-mobile": ["26px", { lineHeight: "34px", fontWeight: "600" }], "headline-xl": ["44px", { lineHeight: "52px", fontWeight: "700" }], "title-md": ["18px", { lineHeight: "26px", fontWeight: "700" }], "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }] } } } };</script><style>@layer base { html, body { min-height: 100%; margin: 0; padding: 0; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface flex flex-col min-h-full font-body-md text-body-md antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(36,25,16,0.05)]"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="Granny's Apple Pie Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1UdX_sQXcKdY5MLWSjwb6ifS-zFFRi2fVwqtXzTgRoyO4zEcfkNkkLBB-PphSkaWnD1yiBkd5TiHw4FWIxly1_WN6bAvLv5xg62lr3FJBSdp1mS3FCxjVSWWb4f81fzhRShYbtDIsI_zmVHpH6cZRO6bOZUXCwkBsIt0Lo3Wsr1NINeXLFyb2ReVH0eMXF8E3HLpMRrVQCp25NLqCoGnT0MMQGaQ8u6URYNPSKui00"/><div class="flex flex-col truncate"><span class="font-headline-sm text-headline-sm text-primary leading-tight truncate">Granny's Pie Academy</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider truncate">Granny'S Log</span></div></div><div class="flex items-center gap-space-sm shrink-0"><div class="flex items-center gap-1 bg-surface-container-high px-2.5 py-1 rounded-full text-secondary font-label-md text-label-md"><span class="text-xs">🔥</span><span class="font-bold">12</span><span class="hidden xs:inline text-on-surface-variant font-normal">Pies</span></div><div class="relative flex items-center justify-center p-0.5 rounded-full ring-2 ring-secondary/20 bg-surface-container"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtuXxjbzD0a-SszAtUjPHviV9p9X-hdL0rIO9E0HDZRTKzraPVRjTW89KTQoQGIAqJSl3lEM4PcurDYGdu-KoQDRKvramMLPZYZ_ny2uc5XQ4apMwaPCYiBoVSkGpETcxoMm968QB3BVsmwUkStXi3jPcPIy6pu0--_O-EDxtJfHMqm1nJhQpBb9F3pUZy03YThCbtuZZsZPQApx730oaP8NMLDwK96uwyw_672w"/></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-10">
+<!-- Warm Journal Header / Subtitle -->
+<section class="px-gutter-mobile pt-space-md pb-space-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">Cider &amp; Cinnamon Chronicles</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-high px-2 py-0.5 rounded-full text-on-surface-variant font-bold">18 Bakes Documented</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Granny's Tasting Log</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Heirloom critiques, oven temperature notes, and Granny's honest advice on every golden crust.</p>
+</section>
+<!-- Sticky Prominent CTA Bar -->
+<div class="px-gutter-mobile mb-space-md">
+<button class="w-full flex items-center justify-between bg-primary text-on-primary py-3.5 px-space-md rounded-xl shadow-md active:scale-[0.99] transition-transform" id="open-new-session">
+<div class="flex items-center gap-space-sm">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-primary-container text-on-primary-container">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">pie_chart</span>
+</span>
+<div class="flex flex-col text-left">
+<span class="font-label-lg text-label-lg leading-tight">Log New Tasting Session</span>
+<span class="font-label-sm text-label-sm text-primary-fixed-dim font-normal">Record slice notes &amp; Granny's wisdom</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[22px]">add_circle</span>
+</button>
+</div>
+<!-- Sensory Rubric Drawer Teaser Card -->
+<section class="px-gutter-mobile mb-space-md">
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">grading</span>
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wide">Sensory Grading Rubric</span>
+</div>
+<button class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-0.5" id="toggle-rubric-btn">
+<span>Expand Matrix</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+</div>
+<div class="grid grid-cols-2 xs:grid-cols-3 gap-2 pt-1">
+<div class="bg-surface-container p-2.5 rounded-lg flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-on-secondary-container">
+<span class="material-symbols-outlined text-[16px]">bakery_dining</span>
+<span class="font-label-sm text-label-sm">Dough Crispness</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[92%] rounded-full"></div>
+</div>
+</div>
+<div class="bg-surface-container p-2.5 rounded-lg flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-on-secondary-container">
+<span class="material-symbols-outlined text-[16px]">layers</span>
+<span class="font-label-sm text-label-sm">Butter Layering</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[85%] rounded-full"></div>
+</div>
+</div>
+<div class="bg-surface-container p-2.5 rounded-lg flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-on-secondary-container">
+<span class="material-symbols-outlined text-[16px]">spa</span>
+<span class="font-label-sm text-label-sm">Spice Balance</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[96%] rounded-full"></div>
+</div>
+</div>
+<div class="bg-surface-container p-2.5 rounded-lg flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-on-secondary-container">
+<span class="material-symbols-outlined text-[16px]">cookie</span>
+<span class="font-label-sm text-label-sm">Sugar Glaze</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[80%] rounded-full"></div>
+</div>
+</div>
+<div class="bg-surface-container p-2.5 rounded-lg flex flex-col gap-1 col-span-2 xs:col-span-1">
+<div class="flex items-center gap-1.5 text-on-secondary-container">
+<span class="material-symbols-outlined text-[16px]">water_drop</span>
+<span class="font-label-sm text-label-sm">Juice Velvet</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[88%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Horizontal Scroll Filter Bar -->
+<section class="px-gutter-mobile mb-space-md">
+<div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none" id="log-filters">
+<button class="filter-chip bg-primary text-on-primary px-3.5 py-1.5 rounded-full font-label-md text-label-md shrink-0 shadow-sm transition-all" data-filter="all">
+        All Bakes (18)
+      </button>
+<button class="filter-chip bg-surface-container text-on-surface-variant hover:text-primary px-3.5 py-1.5 rounded-full font-label-md text-label-md shrink-0 transition-all" data-filter="favorites">
+        Favorites (5)
+      </button>
+<button class="filter-chip bg-surface-container text-on-surface-variant hover:text-primary px-3.5 py-1.5 rounded-full font-label-md text-label-md shrink-0 transition-all" data-filter="needs-work">
+        Needs Work (3)
+      </button>
+<button class="filter-chip bg-surface-container text-on-surface-variant hover:text-primary px-3.5 py-1.5 rounded-full font-label-md text-label-md shrink-0 transition-all" data-filter="heirloom">
+        Heirloom Trials (4)
+      </button>
+</div>
+</section>
+<!-- Journal Recipe Cards Stack -->
+<section class="px-gutter-mobile flex flex-col gap-space-md">
+<!-- Card 1: Entry #18 -->
+<article class="journal-card bg-surface-container-lowest rounded-xl shadow-md p-space-md flex flex-col gap-space-sm relative overflow-hidden" data-category="favorites heirloom">
+<!-- Top Flour Stamped Band & Entry Pill -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">ENTRY #18</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Baked Yesterday</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-snug">Honeycrisp &amp; Spiced Rum Dutch Apple</h2>
+</div>
+<span class="bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm px-2.5 py-1 rounded-md shrink-0 font-bold uppercase tracking-wider">
+          Artisan Batch
+        </span>
+</div>
+<!-- Pie Thumbnail & Score Banner Split -->
+<div class="grid grid-cols-12 gap-space-sm items-stretch">
+<div class="col-span-5 rounded-lg overflow-hidden bg-surface-variant relative shadow-inner">
+<img class="w-full h-full object-cover min-h-[110px]" data-alt="Golden baked Dutch apple pie with heavily textured cinnamon streusel crumble topping, steaming warm with honey crisp apple slices spilling slightly from a freshly cut slice on a rustic wooden baking board dusted in flour." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzjI8KfPf3VrTUW0usK1wErd0p0BLcvnTiE3HcojYcEcZJkZ8bpfLTTnILWRNfDm45SisBymvJdxEIGSmYYy-w9WAY1rA3gZiirlSripzlbL7KZe3HHrPJUEf5Xh3yI3kUs5mU4brZ1wYqwB1Vydpj1V9HR25lqHRARgBl2PlHOkF5iHB80TEtwt0ZtaxHKVtZg1CrEYXN9XqYcUEzyRe54VDKsQ4KEykdUThLMQ"/>
+<div class="absolute bottom-1 right-1 bg-surface/90 text-primary px-1.5 py-0.5 rounded text-[10px] font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+            Photo
+          </div>
+</div>
+<div class="col-span-7 bg-surface-container-low rounded-lg p-space-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-bold">Granny's Rating</span>
+<div class="flex text-secondary text-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div class="flex items-baseline gap-1.5 my-1">
+<span class="font-headline-md text-headline-md text-primary font-bold">96</span>
+<span class="font-label-md text-label-md text-on-surface-variant">/ 100 🥧</span>
+</div>
+<p class="font-label-sm text-label-sm text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+            Heirloom Tier Mastery
+          </p>
+</div>
+</div>
+<!-- Evaluation Breakdown Metrics Grid -->
+<div class="bg-surface-container p-space-sm rounded-lg flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-bold tracking-wider">Evaluation Breakdown</span>
+<div class="grid grid-cols-2 gap-x-space-md gap-y-1.5 text-on-surface">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Flakiness</span>
+<span class="font-bold text-primary">5.0 / 5</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Sweetness</span>
+<span class="font-bold text-primary">4.8 / 5</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Integrity</span>
+<span class="font-bold text-primary">4.5 / 5</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Aroma</span>
+<span class="font-bold text-primary">5.0 / 5</span>
+</div>
+</div>
+</div>
+<!-- Granny's Hand-Penned Wisdom Note -->
+<div class="bg-surface-container-high/60 rounded-lg p-space-sm flex gap-space-xs items-start">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Granny's Advice</span>
+<p class="font-body-md text-body-md italic text-on-surface leading-relaxed">
+            "The streusel topping had that magnificent crunch, dear! Next time, let it cool for a full 2 hours before slicing so the juices set like velvet."
+          </p>
+</div>
+</div>
+<!-- Card Action Footer -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">thermostat</span>
+<span>375°F for 55m</span>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1">
+<span>View Session Matrix</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Card 2: Entry #17 -->
+<article class="journal-card bg-surface-container-lowest rounded-xl shadow-md p-space-md flex flex-col gap-space-sm relative overflow-hidden" data-category="needs-work">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">ENTRY #17</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">4 days ago</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-snug">Salted Caramel Double Crust Granny Smith</h2>
+</div>
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-2.5 py-1 rounded-md shrink-0 font-bold uppercase tracking-wider">
+          Practice Bake
+        </span>
+</div>
+<div class="grid grid-cols-12 gap-space-sm items-stretch">
+<div class="col-span-5 rounded-lg overflow-hidden bg-surface-variant relative shadow-inner">
+<img class="w-full h-full object-cover min-h-[110px]" data-alt="Top-down close up view of a golden brown lattice weave apple pie with slight bubbling salted caramel seeping through pastry vents, sitting on an aged vintage cooling rack with warm studio kitchen lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfE4L3zDUsjB22enyiAWMiM_iw34M2ouVrTLz_3ihf_o4yOoPQ0DGbuWUlLrDk1uleFVKWR4qFtl8Kzu-NFmTdnJGd0nO7eUK1sfAzMw8gVLtqVgZbm28DHBYoa8NBE2SIMlpRIj089Zm2aCpQtXRUvdNBgQkM1MtwZxfFhWW2fs2uT_OD1tghfWfKrb4vWLN-r-0sQAMXQisq3RzOEL5Flri58saXeNVaqMl_-g"/>
+<div class="absolute bottom-1 right-1 bg-surface/90 text-primary px-1.5 py-0.5 rounded text-[10px] font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+            Photo
+          </div>
+</div>
+<div class="col-span-7 bg-surface-container-low rounded-lg p-space-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-bold">Granny's Rating</span>
+<div class="flex text-secondary text-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-surface-dim">star</span>
+</div>
+</div>
+<div class="flex items-baseline gap-1.5 my-1">
+<span class="font-headline-md text-headline-md text-secondary font-bold">88</span>
+<span class="font-label-md text-label-md text-on-surface-variant">/ 100 🥧</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+            Needs Crust Temperature Focus
+          </p>
+</div>
+</div>
+<!-- Evaluation Breakdown Metrics Grid -->
+<div class="bg-surface-container p-space-sm rounded-lg flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-bold tracking-wider">Evaluation Breakdown</span>
+<div class="grid grid-cols-2 gap-x-space-md gap-y-1.5 text-on-surface">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Flakiness</span>
+<span class="font-bold text-on-surface">4.0 / 5</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Sweetness</span>
+<span class="font-bold text-on-surface">4.0 / 5</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm col-span-2">
+<span class="text-on-surface-variant">Bottom Crust Crispness</span>
+<span class="font-bold text-secondary">3.5 / 5</span>
+</div>
+</div>
+</div>
+<!-- Granny's Wisdom Note -->
+<div class="bg-surface-container-high/60 rounded-lg p-space-sm flex gap-space-xs items-start">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Granny's Advice</span>
+<p class="font-body-md text-body-md italic text-on-surface leading-relaxed">
+            "Crust was delicate, but butter melted too early during rolling. Keep that marble board chilled!"
+          </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">ac_unit</span>
+<span>Dough chilled 45m (Extend to 90m)</span>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1">
+<span>View Session Matrix</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Card 3: Entry #16 -->
+<article class="journal-card bg-surface-container-lowest rounded-xl shadow-md p-space-md flex flex-col gap-space-sm relative overflow-hidden" data-category="favorites heirloom">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">ENTRY #16</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">1 week ago</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-snug">Spiced Cardamom Apple Tart</h2>
+</div>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm px-2.5 py-1 rounded-md shrink-0 font-bold uppercase tracking-wider">
+          French Pastry Trial
+        </span>
+</div>
+<div class="grid grid-cols-12 gap-space-sm items-stretch">
+<div class="col-span-5 rounded-lg overflow-hidden bg-surface-variant relative shadow-inner">
+<img class="w-full h-full object-cover min-h-[110px]" data-alt="Thinly sliced fanned spiral apple tart glazed with apricot preserves and ground green cardamom speckles on a golden flaky puff pastry rim, resting on white parchment paper." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZgpydfiMnZu2_X68IQedfG-ZyrfSDpK2hj1DWUGPLUQdw3zLWyKJxV0iXP7E0GaMvkqYOPH6TGsRKI4pHDDPO0G49Fik61yZ0tncQGh1KbBTS_qTYgUaB9EaoLaq9CbQgYvDjHnC48Vo_7ryaDcj47P4ocyWgPxnmYjoWyExPL6fE0C7IjSYm56jFGGHSQO57IsnSAMwOl0Bl8o8SJ9fUY7neJzOmNaBh86m1xA"/>
+<div class="absolute bottom-1 right-1 bg-surface/90 text-primary px-1.5 py-0.5 rounded text-[10px] font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+            Photo
+          </div>
+</div>
+<div class="col-span-7 bg-surface-container-low rounded-lg p-space-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-bold">Granny's Rating</span>
+<div class="flex text-secondary text-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0.5;">star_half</span>
+</div>
+</div>
+<div class="flex items-baseline gap-1.5 my-1">
+<span class="font-headline-md text-headline-md text-primary font-bold">92</span>
+<span class="font-label-md text-label-md text-on-surface-variant">/ 100 🥧</span>
+</div>
+<p class="font-label-sm text-label-sm text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+            Master Spice Harmonization
+          </p>
+</div>
+</div>
+<!-- Evaluation Breakdown Metrics Grid -->
+<div class="bg-surface-container p-space-sm rounded-lg flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-bold tracking-wider">Evaluation Breakdown</span>
+<div class="grid grid-cols-3 gap-1 text-on-surface">
+<div class="flex flex-col text-body-sm font-body-sm bg-surface-container-low p-1.5 rounded">
+<span class="text-on-surface-variant text-[11px]">Aesthetics</span>
+<span class="font-bold text-primary">5.0 / 5</span>
+</div>
+<div class="flex flex-col text-body-sm font-body-sm bg-surface-container-low p-1.5 rounded">
+<span class="text-on-surface-variant text-[11px]">Flakiness</span>
+<span class="font-bold text-primary">4.5 / 5</span>
+</div>
+<div class="flex flex-col text-body-sm font-body-sm bg-surface-container-low p-1.5 rounded">
+<span class="text-on-surface-variant text-[11px]">Spice Bal.</span>
+<span class="font-bold text-primary">4.8 / 5</span>
+</div>
+</div>
+</div>
+<!-- Granny's Wisdom Note -->
+<div class="bg-surface-container-high/60 rounded-lg p-space-sm flex gap-space-xs items-start">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Granny's Advice</span>
+<p class="font-body-md text-body-md italic text-on-surface leading-relaxed">
+            "Breathtaking arrangement of fruit rosettes. Just a pinch less nutmeg so the floral cardamom sings clearly across the palate."
+          </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">palette</span>
+<span>Spiral Mandoline Cut (1.5mm)</span>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1">
+<span>View Session Matrix</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</article>
+</section>
+<!-- Interactive Modal / Slide-Up Sheet for "Log New Tasting Session" -->
+<div class="hidden fixed inset-0 z-50 flex items-end justify-center p-0" id="new-tasting-modal">
+<div class="absolute inset-0 bg-on-background/40 backdrop-blur-xs transition-opacity" id="modal-backdrop"></div>
+<div class="relative w-full max-w-lg bg-surface rounded-t-2xl shadow-xl p-space-md max-h-[751px] overflow-y-auto flex flex-col gap-space-md z-10">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[24px]">local_cafe</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">New Tasting Feedback</h3>
+</div>
+<button class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container-high" id="close-modal-btn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Quick Session Form -->
+<form class="flex flex-col gap-space-sm" onsubmit="event.preventDefault(); document.getElementById('new-tasting-modal').classList.add('hidden');">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase font-bold">Pie Recipe Title</label>
+<input class="bg-surface-container px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="e.g. Cardamom Honey Butter Galette" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase font-bold">Granny's Score (0-100)</label>
+<input class="bg-surface-container px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" max="100" min="50" type="number" value="90"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase font-bold">Batch Tag</label>
+<select class="bg-surface-container px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface focus:outline-none">
+<option>Artisan Batch</option>
+<option>Practice Bake</option>
+<option>Heirloom Trial</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase font-bold">Granny's Verbal Feedback &amp; Advice</label>
+<textarea class="bg-surface-container px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="What did Granny say about the flakiness and sweetness?" rows="3"></textarea>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">add_a_photo</span>
+<span class="font-label-md text-label-md text-on-surface">Attach Golden Slice Photo</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold cursor-pointer">Upload</span>
+</div>
+<button class="mt-2 w-full bg-primary text-on-primary font-label-lg text-label-lg py-3 rounded-lg shadow-md hover:bg-primary-container transition-colors" type="submit">
+          Seal into Grandmother's Journal
+        </button>
+</form>
+</div>
+</div>
+</div>
+<script>
+  // Simple filter switching logic
+  const filterChips = document.querySelectorAll('.filter-chip');
+  const journalCards = document.querySelectorAll('.journal-card');
+
+  filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      filterChips.forEach(c => {
+        c.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+        c.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+      chip.classList.remove('bg-surface-container', 'text-on-surface-variant');
+      chip.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+
+      const filterVal = chip.getAttribute('data-filter');
+      journalCards.forEach(card => {
+        if (filterVal === 'all') {
+          card.classList.remove('hidden');
+        } else {
+          const categories = card.getAttribute('data-category') || '';
+          if (categories.includes(filterVal)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        }
+      });
+    });
+  });
+
+  // Modal interactions
+  const openModalBtn = document.getElementById('open-new-session');
+  const closeModalBtn = document.getElementById('close-modal-btn');
+  const backdrop = document.getElementById('modal-backdrop');
+  const modal = document.getElementById('new-tasting-modal');
+
+  if (openModalBtn && modal) {
+    openModalBtn.addEventListener('click', () => {
+      modal.classList.remove('hidden');
+    });
+  }
+
+  if (closeModalBtn && modal) {
+    closeModalBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+  }
+
+  if (backdrop && modal) {
+    backdrop.addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(36,25,16,0.06)]" data-active-classes="text-primary font-bold scale-105"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] py-1 text-on-surface-variant hover:text-primary transition-all duration-200 group" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5">pie_chart</span><span class="font-label-sm text-label-sm text-center leading-none tracking-tight">Dashboard</span></a><a class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] py-1 text-on-surface-variant hover:text-primary transition-all duration-200 group" data-path="skills-matrix" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5">oven_gen</span><span class="font-label-sm text-label-sm text-center leading-none tracking-tight">Skills</span></a><a class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] py-1 text-on-surface-variant hover:text-primary transition-all duration-200 group" data-path="pie-quests" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5">military_tech</span><span class="font-label-sm text-label-sm text-center leading-none tracking-tight">Quests</span></a><a class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] py-1 text-on-surface-variant hover:text-primary transition-all duration-200 group" data-path="grannys-log" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5">menu_book</span><span class="font-label-sm text-label-sm text-center leading-none tracking-tight">Granny's Log</span></a></div></nav></body></html>
