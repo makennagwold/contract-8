@@ -6,6 +6,42 @@
   --pine: #3B513E;
   --clover: #8CA383;
   --mushroom: #D8C1C0;
-  --snow: #FDF1E9;
-  --glass: #FFF8F5;
+  --eggshell: #FDF1E9;
+  --snow: #FFF8F5;
+  --snow-shadow: #EBE1DB;
+  --charcoal: #2b1a1d;
+  --muted: #6b5557;
+
+  --rounded-square: 8px;
+  --round-rectangle: 50px;
+
+  --title-font: "Playfair Display", Georgia, "Times New Roman", serif;
+  --default-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.title {
+  font: var(--title-font);
+  color: var(--charcoal);
+}
+
+.regular-text {
+  font: var(--title-font);
+  color: var(--charcoal);
+}
+
+.muted-text {
+  font: var(--title-font);
+  color: var(--muted);
+  font-weight: light;
+}
+
+
+.card {
+  border-radius: var(--rounded-square);
+  box-shadow: 0 4px 8px 0 var(--snow-shadow);
+}
+
+.task {
+  border-radius: var(--rounded-square);
+  background-color: var(--eggshell);
 }
