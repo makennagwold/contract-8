@@ -3,9 +3,60 @@ import heroImg from './assets/hero.png'
 import javascriptLogo from './assets/javascript.svg'
 import viteLogo from './assets/vite.svg'
 import { setupCounter } from './counter.js'
+import { makeCards } from './cards.js'
 
-document.querySelector('#app').innerHTML = `<section>
-  <div>hello world</div>
+let genericStartData = [
+  {
+    "title" : "Semantic and Accessible HTML",
+    "completed" : true,
+    "peer-pass-off" : "",
+    "slices" : [
+        {
+            "title" : "Choose HTML elements according to meaning and structure.",
+            "completed" : false
+        },
+        {
+            "title" : "Create headings, landmarks, navigation, forms, labels, buttons, and meaningful links.",
+            "completed" : false
+        },
+        {
+            "title" : "Support keyboard navigation, visible focus, readable text, useful alt text, and appropriate names for interactive controls.",
+            "completed" : false
+        },
+        {
+            "title" : "Check a page with keyboard-only navigation, browser tools, and an accessibility checker.",
+            "completed" : false
+        }
+        
+    ]
+  },
+  {
+      "title" : "Responsive CSS and Inclusive Visual Design",
+      "completed" : false,
+      "peer-pass-off" : "",
+      "slices" : [
+          {
+              "title" : "Build a mobile-first layout with Flexbox, Grid, media queries, and relative sizing.",
+              "completed" : false
+          },
+          {
+              "title" : "Create a visual system with custom properties, spacing, typography, and color choices.",
+              "completed" : false
+          }
+      ]
+  }
+];
+
+document.querySelector('#app').innerHTML = `
+<section>
+  <div>
+    pie chart placeholder
+    competancies list
+  </div>
+  <div>
+    card section
+    ${makeCards(genericStartData)}
+  </div>
 </section>`;
 
 // setupCounter(document.querySelector('#counter'))
