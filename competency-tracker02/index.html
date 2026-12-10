@@ -59,6 +59,20 @@
 
   <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
 
+  <dialog class="edit-dialog" id="edit-dialog" aria-labelledby="edit-dialog-title">
+    <div class="edit-dialog-inner">
+      <div class="edit-dialog-head">
+        <h2 class="panel-title" id="edit-dialog-title">Edit competency</h2>
+        <button type="button" class="btn-icon" id="edit-dialog-close" aria-label="Close editor">×</button>
+      </div>
+      <div class="edit-dialog-body" id="edit-dialog-body"></div>
+      <div class="edit-dialog-actions">
+        <button type="button" class="btn-quiet btn-add" id="edit-dialog-add">Add slice</button>
+        <button type="button" class="btn-primary edit-dialog-done" id="edit-dialog-done">Done</button>
+      </div>
+    </div>
+  </dialog>
+
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

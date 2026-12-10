@@ -3,7 +3,7 @@
 //   { kind: "checks" }                       a box was ticked or checks were reset
 //   { kind: "structure", competencyId }      a slice was added, deleted, or tidied
 //   { kind: "text", competencyId }           a slice's wording changed (no redraw needed)
-//   { kind: "review", competencyId }         the peer reviewer or date changed (no redraw needed)
+//   { kind: "review", competencyId }         a review date or reviewer changed (no redraw needed)
 import { COMPETENCIES as DEFAULTS, MAX_SLICE_LENGTH, MAX_REVIEWER_LENGTH } from "./data.js";
 import { loadSaved, saveState } from "./storage.js";
 
@@ -18,10 +18,12 @@ const competencies = DEFAULTS.map((c) => {
   const custom = saved?.slices[c.id];
   if (custom) customized.add(c.id);
   const review = saved?.reviews[c.id];
+  const professorReview = saved?.professorReviews?.[c.id];
   return {
     ...c,
     slices: (custom ?? c.slices).map(({ id, text }) => ({ id, text })),
     review: { reviewer: review?.reviewer ?? "", date: review?.date ?? "" }, // one peer review per competency
+    professorReview: { date: professorReview?.date ?? "" },
   };
 });
 
@@ -62,7 +64,11 @@ function persist() {
   for (const c of competencies) {
     if (c.review.reviewer || c.review.date) reviews[c.id] = { ...c.review };
   }
-  saveState({ checked, slices, reviews });
+  const professorReviews = {};
+  for (const c of competencies) {
+    if (c.professorReview.date) professorReviews[c.id] = { ...c.professorReview };
+  }
+  saveState({ checked, slices, reviews, professorReviews });
 }
 
 function commit(change) {
@@ -94,6 +100,15 @@ export function setReview(competencyId, { reviewer, date }) {
   if (!c) return;
   c.review = {
     reviewer: String(reviewer).slice(0, MAX_REVIEWER_LENGTH),
+    date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : "",
+  };
+  commit({ kind: "review", competencyId });
+}
+
+export function setProfessorReview(competencyId, { date }) {
+  const c = findCompetency(competencyId);
+  if (!c) return;
+  c.professorReview = {
     date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : "",
   };
   commit({ kind: "review", competencyId });

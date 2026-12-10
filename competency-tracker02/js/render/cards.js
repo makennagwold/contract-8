@@ -12,6 +12,11 @@ const ICONS = {
   done: ["M20 6 9 17l-5-5"],
   trash: ["M3 6h18", "M8 6V4h8v2", "M19 6l-1 14H6L5 6", "M10 11v6", "M14 11v6"],
   plus: ["M12 5v14", "M5 12h14"],
+  apple: [
+    "M19.5 12.5c0 4.5-3 8.5-7.5 8.5s-7.5-4-7.5-8.5C4.5 8 7.5 6 12 8c4.5-2 7.5 0 7.5 4.5Z",
+    "M12 8c0-2 1-3.5 2.5-4.5",
+    "M13.5 4.5c1.5-1.5 3.5-1.5 4.5-1",
+  ],
   cap: [
     "M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z",
     "M22 10v6",
@@ -71,6 +76,28 @@ function formatDate(iso) {
   return new Date(y, m - 1, d).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 }
 
+function renderProfessorReview(competency, host, isEdit) {
+  const review = competency.professorReview;
+
+  if (isEdit) {
+    const dateId = `professor-review-date-${competency.id}`;
+    const date = el("input", { type: "date", id: dateId, class: "edit-input", "data-professor-review-field": competency.id });
+    date.value = review.date;
+    host.className = "card-review review-edit";
+    host.replaceChildren(
+      el("div", { class: "field" }, [el("label", { for: dateId, text: "Professor review date" }), date]),
+    );
+    return;
+  }
+
+  const reviewed = Boolean(review.date);
+  const text = reviewed
+    ? ["Professor reviewed on: ", el("time", { datetime: review.date, text: formatDate(review.date) })]
+    : ["Professor review: not yet reviewed"];
+  host.className = "card-review";
+  host.replaceChildren(el("p", { class: `review-line${reviewed ? " is-reviewed" : ""}` }, [icon("apple"), ...text]));
+}
+
 function renderReview(competency, r, isEdit) {
   const review = competency.review;
 
@@ -115,12 +142,25 @@ export function renderRows(competency, checked) {
   r.list.replaceChildren(...competency.slices.map((s, i) => (isEdit ? editRow(competency, s, i) : viewRow(s, checked))));
   r.list.querySelectorAll("textarea").forEach(autosize);
 
-  renderReview(competency, r, isEdit);
+  renderProfessorReview(competency, r.professorReview, isEdit);
+  renderReview(competency, { review: r.review }, isEdit);
   r.emptyNote.hidden = isEdit || competency.slices.length > 0;
   r.addBtn.hidden = !isEdit;
   r.hint.hidden = !isEdit;
   r.toggle.replaceChildren(icon(isEdit ? "done" : "edit"), el("span", { text: isEdit ? "Done" : "Edit" }));
   r.toggle.setAttribute("aria-label", `${isEdit ? "Finish editing" : "Edit"} slices for ${competency.title}`);
+}
+
+/** Renders the slice and peer-review fields inside the shared edit dialog. */
+export function renderEditor(container, competency) {
+  const professorReview = el("div", { class: "card-review" });
+  const review = el("div", { class: "card-review" });
+  const list = el("ul", { class: "checklist edit-dialog-list" });
+  container.replaceChildren(professorReview, review, list);
+  renderProfessorReview(competency, professorReview, true);
+  renderReview(competency, { review }, true);
+  list.append(...competency.slices.map((s, i) => editRow(competency, s, i)));
+  list.querySelectorAll("textarea").forEach(autosize);
 }
 
 // ---------- Card ----------
@@ -134,6 +174,7 @@ function buildCard(c) {
   const addBtn = el("button", { type: "button", class: "btn-quiet btn-add", "data-add-slice": c.id }, [icon("plus"), el("span", { text: "Add slice" })]);
   const hint = el("p", { class: "edit-hint", text: "Enter adds a slice below. Escape finishes editing." });
   const toggle = el("button", { type: "button", class: "btn-primary", "data-toggle-edit": c.id });
+  const professorReview = el("div", { class: "card-review" });
   const review = el("div", { class: "card-review" });
 
   const card = el("article", { class: "card", id: `card-${c.id}`, "aria-labelledby": `title-${c.id}`, style: `--accent:${c.color}` }, [
@@ -145,6 +186,7 @@ function buildCard(c) {
       ]),
       el("div", { class: "card-badge", "aria-hidden": "true", "data-tone": isLight(c.color) ? "light" : "dark" }, [icon("pie")]),
     ]),
+    professorReview,
     review,
     el("div", { class: "card-progress" }, [
       el("div", { class: "card-progress-top" }, [el("span", { text: "Slices passed off" }), count]),
@@ -157,7 +199,7 @@ function buildCard(c) {
     toggle,
   ]);
 
-  refs.set(c.id, { card, tag, count, fill, list, emptyNote, addBtn, hint, toggle, review });
+  refs.set(c.id, { card, tag, count, fill, list, emptyNote, addBtn, hint, toggle, professorReview, review });
   return card;
 }
 

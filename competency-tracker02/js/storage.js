@@ -58,6 +58,11 @@ function cleanReview(item) {
   return reviewer || date ? { reviewer, date } : null;
 }
 
+function cleanProfessorReview(item) {
+  const date = isRealDate(item?.date) ? item.date : "";
+  return date ? { date } : null;
+}
+
 const isPlainObject = (value) => value && typeof value === "object" && !Array.isArray(value);
 
 /**
@@ -65,6 +70,7 @@ const isPlainObject = (value) => value && typeof value === "object" && !Array.is
  *   checked: string[] | null (checked again against real ids in state.js)
  *   slices:  { [competencyId]: {id, text}[] }
  *   reviews: { [competencyId]: {reviewer, date} }
+ *   professorReviews: { [competencyId]: {date} }
  */
 export function loadSaved() {
   try {
@@ -92,15 +98,23 @@ export function loadSaved() {
       }
     }
 
-    return { checked, slices, reviews };
+    const professorReviews = Object.create(null);
+    if (isPlainObject(data.professorReviews)) {
+      for (const [competencyId, item] of Object.entries(data.professorReviews)) {
+        const clean = cleanProfessorReview(item);
+        if (clean) professorReviews[competencyId] = clean;
+      }
+    }
+
+    return { checked, slices, reviews, professorReviews };
   } catch {
     return null; // storage blocked or JSON malformed
   }
 }
 
-export function saveState({ checked, slices, reviews }) {
+export function saveState({ checked, slices, reviews, professorReviews }) {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ checked: [...checked], slices, reviews }));
+    localStorage.setItem(KEY, JSON.stringify({ checked: [...checked], slices, reviews, professorReviews }));
   } catch {
     /* storage unavailable: the tracker still works for this session */
   }

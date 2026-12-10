@@ -2,17 +2,22 @@
 import "../css/base.css";
 import "../css/layout.css";
 import "../css/components.css";
-import { getCompetencies, getChecked, subscribe, setChecked, addSlice, updateSliceText, deleteSlice, setReview, tidyCard } from "./state.js";
+import { getCompetencies, getChecked, subscribe, setChecked, addSlice, updateSliceText, deleteSlice, setReview, setProfessorReview, tidyCard } from "./state.js";
 import { overallProgress, competencyProgress } from "./progress.js";
 import { buildDonut, updateDonut } from "./render/donut.js";
 import { buildSummary, updateSummary } from "./render/summary.js";
-import { buildCards, updateCards, renderRows, isEditing, setEditing, autosize, deleteLabel, focusEditRow, focusAddButton, focusToggle } from "./render/cards.js";
+import { buildCards, updateCards, renderRows, renderEditor, isEditing, setEditing, autosize, deleteLabel, focusEditRow, focusToggle } from "./render/cards.js";
 import { initNavigation } from "./navigation.js";
 
 const donutHost = document.getElementById("donut");
 const summaryList = document.getElementById("summary-list");
 const cardsHost = document.getElementById("cards");
 const status = document.getElementById("status");
+const editDialog = document.getElementById("edit-dialog");
+const editDialogTitle = document.getElementById("edit-dialog-title");
+const editDialogBody = document.getElementById("edit-dialog-body");
+const editDialogAdd = document.getElementById("edit-dialog-add");
+let activeEditId = null;
 
 initNavigation();
 
@@ -32,7 +37,11 @@ function renderAll() {
 
 subscribe((change) => {
   if (change.kind === "text" || change.kind === "review") return; // the field already shows it
-  if (change.kind === "structure") renderRows(findCompetency(change.competencyId), getChecked());
+  if (change.kind === "structure") {
+    const competency = findCompetency(change.competencyId);
+    if (activeEditId === change.competencyId && editDialog.open) renderEditor(editDialogBody, competency);
+    else renderRows(competency, getChecked());
+  }
   renderAll();
 });
 renderAll();
@@ -74,10 +83,14 @@ summaryList.addEventListener("keydown", (event) => {
 // 3. Edit mode actions.
 function startEdit(competencyId) {
   const c = findCompetency(competencyId);
+  activeEditId = competencyId;
   setEditing(competencyId, true);
-  renderRows(c, getChecked());
+  editDialogTitle.textContent = `Edit ${c.title}`;
+  editDialogAdd.dataset.addSlice = competencyId;
+  renderEditor(editDialogBody, c);
+  editDialog.showModal();
   renderAll();
-  c.slices.length ? focusEditRow(c.slices[0].id) : focusAddButton(competencyId);
+  c.slices.length ? focusEditRow(c.slices[0].id) : editDialogAdd.focus();
   announce(`Editing ${c.title}. Enter adds a slice below. Escape finishes editing.`);
 }
 
@@ -87,6 +100,8 @@ function finishEdit(competencyId) {
   tidyCard(competencyId); // drops blank slices, tidies the reviewer name, and redraws
   renderRows(c, getChecked());
   renderAll();
+  activeEditId = null;
+  if (editDialog.open) editDialog.close();
   focusToggle(competencyId);
   const p = competencyProgress(c, getChecked());
   announce(`Finished editing ${c.title}. ${p.done} of ${p.total} done.`);
@@ -112,12 +127,12 @@ function deleteRow(competencyId, sliceId) {
 
   // Keep focus close to where the person was working.
   const next = c.slices[index] ?? c.slices[index - 1];
-  next ? focusEditRow(next.id) : focusAddButton(competencyId);
+  next ? focusEditRow(next.id) : editDialogAdd.focus();
   announce(`Deleted slice: ${slice.text || "empty slice"}. ${c.slices.length} left.`);
 }
 
 // 4. Events (delegated, so one listener covers every card).
-cardsHost.addEventListener("change", (event) => {
+document.addEventListener("change", (event) => {
   const input = event.target.closest("input[data-slice]");
   if (!input) return;
   setChecked(input.dataset.slice, input.checked);
@@ -130,7 +145,7 @@ cardsHost.addEventListener("change", (event) => {
 
 // Within a card, arrow keys move between checklist checkboxes. Tab still follows
 // the browser's normal page order, and Space continues to toggle the focused row.
-cardsHost.addEventListener("keydown", (event) => {
+document.addEventListener("keydown", (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
   const input = event.target.closest('input[type="checkbox"][data-slice]');
   if (!input) return;
@@ -152,7 +167,20 @@ cardsHost.addEventListener("keydown", (event) => {
   }
 });
 
-cardsHost.addEventListener("click", (event) => {
+document.getElementById("edit-dialog-done").addEventListener("click", () => {
+  if (activeEditId) finishEdit(activeEditId);
+});
+
+document.getElementById("edit-dialog-close").addEventListener("click", () => {
+  if (activeEditId) finishEdit(activeEditId);
+});
+
+editDialog.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  if (activeEditId) finishEdit(activeEditId);
+});
+
+document.addEventListener("click", (event) => {
   const toggle = event.target.closest("[data-toggle-edit]");
   if (toggle) {
     const id = toggle.dataset.toggleEdit;
@@ -168,7 +196,13 @@ cardsHost.addEventListener("click", (event) => {
   if (remove) deleteRow(remove.dataset.comp, remove.dataset.deleteSlice);
 });
 
-cardsHost.addEventListener("input", (event) => {
+document.addEventListener("input", (event) => {
+  const professorField = event.target.closest("input[data-professor-review-field]");
+  if (professorField) {
+    setProfessorReview(professorField.dataset.professorReviewField, { date: professorField.value });
+    return;
+  }
+
   const field = event.target.closest("input[data-review-field]");
   if (field) {
     const box = field.closest(".review-edit");
@@ -186,7 +220,7 @@ cardsHost.addEventListener("input", (event) => {
   area.closest("li").querySelector("[data-delete-slice]").setAttribute("aria-label", deleteLabel(area.value));
 });
 
-cardsHost.addEventListener("keydown", (event) => {
+document.addEventListener("keydown", (event) => {
   const field = event.target.closest("input[data-review-field]");
   if (field && event.key === "Escape" && !event.isComposing) {
     event.preventDefault();
