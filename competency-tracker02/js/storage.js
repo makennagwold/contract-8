@@ -4,7 +4,7 @@ import { MAX_SLICE_LENGTH, MAX_REVIEWER_LENGTH } from "./data.js";
 
 const KEY = "competency-tracker:v1";
 const USERNAME_KEY = "competency-tracker:username";
-const DEFAULT_USERNAME = "Makenna";
+const DEFAULT_USERNAME = "user name";
 const MAX_USERNAME_LENGTH = 40;
 const ID_PATTERN = /^[a-z0-9-]{1,40}$/i;
 
