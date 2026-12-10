@@ -1,14 +1,20 @@
 // MAIN: wires state, rendering, and events together.
-import { getCompetencies, getChecked, subscribe, setChecked, resetToStart, addSlice, updateSliceText, deleteSlice, setReview, tidyCard } from "./state.js";
+import "../css/base.css";
+import "../css/layout.css";
+import "../css/components.css";
+import { getCompetencies, getChecked, subscribe, setChecked, addSlice, updateSliceText, deleteSlice, setReview, tidyCard } from "./state.js";
 import { overallProgress, competencyProgress } from "./progress.js";
 import { buildDonut, updateDonut } from "./render/donut.js";
 import { buildSummary, updateSummary } from "./render/summary.js";
 import { buildCards, updateCards, renderRows, isEditing, setEditing, autosize, deleteLabel, focusEditRow, focusAddButton, focusToggle } from "./render/cards.js";
+import { initNavigation } from "./navigation.js";
 
 const donutHost = document.getElementById("donut");
 const summaryList = document.getElementById("summary-list");
 const cardsHost = document.getElementById("cards");
 const status = document.getElementById("status");
+
+initNavigation();
 
 const findCompetency = (id) => getCompetencies().find((c) => c.id === id);
 
@@ -36,6 +42,34 @@ function announce(message) {
   status.textContent = "";
   requestAnimationFrame(() => { status.textContent = message; });
 }
+
+function moveFocus(items, current, direction) {
+  const index = items.indexOf(current);
+  if (index === -1) return;
+  items[Math.max(0, Math.min(items.length - 1, index + direction))]?.focus();
+}
+
+// Allow the progress navigation to be explored without tabbing through every link.
+summaryList.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const link = event.target.closest("a.summary-link");
+  if (!link) return;
+
+  const links = [...summaryList.querySelectorAll("a.summary-link")];
+  if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+    event.preventDefault();
+    moveFocus(links, link, 1);
+  } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+    event.preventDefault();
+    moveFocus(links, link, -1);
+  } else if (event.key === "Home") {
+    event.preventDefault();
+    links[0]?.focus();
+  } else if (event.key === "End") {
+    event.preventDefault();
+    links.at(-1)?.focus();
+  }
+});
 
 // 3. Edit mode actions.
 function startEdit(competencyId) {
@@ -94,6 +128,30 @@ cardsHost.addEventListener("change", (event) => {
   announce(`${comp.title}: ${p.done} of ${p.total} done. Overall ${o.percent} percent.`);
 });
 
+// Within a card, arrow keys move between checklist checkboxes. Tab still follows
+// the browser's normal page order, and Space continues to toggle the focused row.
+cardsHost.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const input = event.target.closest('input[type="checkbox"][data-slice]');
+  if (!input) return;
+
+  const card = input.closest(".card");
+  const inputs = [...card.querySelectorAll('input[type="checkbox"][data-slice]')];
+  if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+    event.preventDefault();
+    moveFocus(inputs, input, 1);
+  } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+    event.preventDefault();
+    moveFocus(inputs, input, -1);
+  } else if (event.key === "Home") {
+    event.preventDefault();
+    inputs[0]?.focus();
+  } else if (event.key === "End") {
+    event.preventDefault();
+    inputs.at(-1)?.focus();
+  }
+});
+
 cardsHost.addEventListener("click", (event) => {
   const toggle = event.target.closest("[data-toggle-edit]");
   if (toggle) {
@@ -148,9 +206,3 @@ cardsHost.addEventListener("keydown", (event) => {
   }
 });
 
-document.getElementById("reset-btn").addEventListener("click", () => {
-  if (window.confirm("Reset all checkboxes back to the starting checks? Your edited slices are kept.")) {
-    resetToStart();
-    announce("Checks reset to the starting state.");
-  }
-});
