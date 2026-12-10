@@ -40,6 +40,34 @@ function announce(message) {
   requestAnimationFrame(() => { status.textContent = message; });
 }
 
+function moveFocus(items, current, direction) {
+  const index = items.indexOf(current);
+  if (index === -1) return;
+  items[Math.max(0, Math.min(items.length - 1, index + direction))]?.focus();
+}
+
+// Allow the progress navigation to be explored without tabbing through every link.
+summaryList.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const link = event.target.closest("a.summary-link");
+  if (!link) return;
+
+  const links = [...summaryList.querySelectorAll("a.summary-link")];
+  if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+    event.preventDefault();
+    moveFocus(links, link, 1);
+  } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+    event.preventDefault();
+    moveFocus(links, link, -1);
+  } else if (event.key === "Home") {
+    event.preventDefault();
+    links[0]?.focus();
+  } else if (event.key === "End") {
+    event.preventDefault();
+    links.at(-1)?.focus();
+  }
+});
+
 // 3. Edit mode actions.
 function startEdit(competencyId) {
   const c = findCompetency(competencyId);
@@ -95,6 +123,30 @@ cardsHost.addEventListener("change", (event) => {
   const p = competencyProgress(comp, getChecked());
   const o = overallProgress(getCompetencies(), getChecked());
   announce(`${comp.title}: ${p.done} of ${p.total} done. Overall ${o.percent} percent.`);
+});
+
+// Within a card, arrow keys move between checklist checkboxes. Tab still follows
+// the browser's normal page order, and Space continues to toggle the focused row.
+cardsHost.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const input = event.target.closest('input[type="checkbox"][data-slice]');
+  if (!input) return;
+
+  const card = input.closest(".card");
+  const inputs = [...card.querySelectorAll('input[type="checkbox"][data-slice]')];
+  if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+    event.preventDefault();
+    moveFocus(inputs, input, 1);
+  } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+    event.preventDefault();
+    moveFocus(inputs, input, -1);
+  } else if (event.key === "Home") {
+    event.preventDefault();
+    inputs[0]?.focus();
+  } else if (event.key === "End") {
+    event.preventDefault();
+    inputs.at(-1)?.focus();
+  }
 });
 
 cardsHost.addEventListener("click", (event) => {
