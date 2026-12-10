@@ -1,4 +1,7 @@
 // MAIN: wires state, rendering, and events together.
+import "../css/base.css";
+import "../css/layout.css";
+import "../css/components.css";
 import { getCompetencies, getChecked, subscribe, setChecked, resetToStart, addSlice, updateSliceText, deleteSlice, setReview, tidyCard } from "./state.js";
 import { overallProgress, competencyProgress } from "./progress.js";
 import { buildDonut, updateDonut } from "./render/donut.js";
