@@ -2,16 +2,19 @@
 import "../css/base.css";
 import "../css/layout.css";
 import "../css/components.css";
-import { getCompetencies, getChecked, subscribe, setChecked, resetToStart, addSlice, updateSliceText, deleteSlice, setReview, tidyCard } from "./state.js";
+import { getCompetencies, getChecked, subscribe, setChecked, addSlice, updateSliceText, deleteSlice, setReview, tidyCard } from "./state.js";
 import { overallProgress, competencyProgress } from "./progress.js";
 import { buildDonut, updateDonut } from "./render/donut.js";
 import { buildSummary, updateSummary } from "./render/summary.js";
 import { buildCards, updateCards, renderRows, isEditing, setEditing, autosize, deleteLabel, focusEditRow, focusAddButton, focusToggle } from "./render/cards.js";
+import { initNavigation } from "./navigation.js";
 
 const donutHost = document.getElementById("donut");
 const summaryList = document.getElementById("summary-list");
 const cardsHost = document.getElementById("cards");
 const status = document.getElementById("status");
+
+initNavigation();
 
 const findCompetency = (id) => getCompetencies().find((c) => c.id === id);
 
@@ -203,9 +206,3 @@ cardsHost.addEventListener("keydown", (event) => {
   }
 });
 
-document.getElementById("reset-btn").addEventListener("click", () => {
-  if (window.confirm("Reset all checkboxes back to the starting checks? Your edited slices are kept.")) {
-    resetToStart();
-    announce("Checks reset to the starting state.");
-  }
-});

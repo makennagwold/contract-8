@@ -173,7 +173,7 @@ export function updateCards(competencies, checked) {
     const r = refs.get(c.id);
     r.count.textContent = `${done} of ${total} Done`;
     r.fill.style.setProperty("--value", `${percent}%`);
-    r.tag.textContent = editing.has(c.id) ? "Editing" : complete ? "Complete" : c.optional ? "Optional" : "Self-Check";
+    r.tag.textContent = editing.has(c.id) ? "Editing" : complete ? "Complete" : c.optional ? "Optional" : "Required";
     for (const s of c.slices) {
       const input = document.getElementById(`row-${s.id}`); // absent while the card is in edit mode
       if (input && input.checked !== checked.has(s.id)) input.checked = checked.has(s.id);

@@ -8,12 +8,71 @@
 }
 
 .site-header {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-4);
   padding-block: var(--space-6) var(--space-4);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.menu-toggle {
+  display: grid;
+  align-content: center;
+  gap: 0.25rem;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0.7rem;
+  border: 1px solid var(--blush);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--maroon);
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background: var(--cream);
+}
+
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  background: currentColor;
+  border-radius: 999px;
+}
+
+.site-nav {
+  position: absolute;
+  z-index: 5;
+  top: 5.5rem;
+  left: max(1rem, calc((100% - 76rem) / 2));
+  display: grid;
+  min-width: 13rem;
+  padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--blush);
+  border-radius: var(--radius-s);
+  box-shadow: 0 0.5rem 1.5rem rgb(43 26 29 / 0.12);
+}
+
+.site-nav a {
+  padding: var(--space-3) var(--space-4);
+  color: var(--ink);
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  background: var(--cream);
+  color: var(--maroon);
 }
 
 .site-header h1 {
@@ -21,9 +80,41 @@
   color: var(--maroon);
 }
 
-.byline {
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.user-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--maroon);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.user-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--maroon);
+}
+
+.user-icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.user-name {
+  margin-top: var(--space-3);
   color: var(--muted);
-  font-size: 0.95rem;
 }
 
 .page {
@@ -64,7 +155,7 @@
 
 @media (min-width: 60rem) {
   .overview {
-    grid-template-columns: minmax(18rem, 26rem) 1fr;
+    grid-template-columns: minmax(20rem, 30rem) minmax(0, 1fr);
     align-items: stretch;
   }
 
