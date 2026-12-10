@@ -1,4 +1,16 @@
+import { loadUsername } from "./storage.js";
+
+export function updateUsernameDisplays(username = loadUsername()) {
+  document.querySelectorAll("[data-username]").forEach((element) => {
+    element.textContent = username;
+  });
+  document.querySelectorAll(".user-profile").forEach((profile) => {
+    profile.setAttribute("aria-label", `View user page for ${username}`);
+  });
+}
+
 export function initNavigation() {
+  updateUsernameDisplays();
   const toggle = document.getElementById("menu-toggle");
   const nav = document.getElementById("site-nav");
   if (!toggle || !nav) return;

@@ -26,7 +26,7 @@
             <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
           </svg>
         </span>
-        <span>Makenna</span>
+        <span data-username>Makenna</span>
       </a>
       <button type="button" class="btn-quiet" id="reset-btn">Reset checks</button>
     </div>
@@ -38,7 +38,13 @@
   <main class="page user-page">
     <section class="panel" aria-labelledby="user-heading">
       <h2 id="user-heading" class="panel-title">User information</h2>
-      <p class="user-name">Username: <strong>Makenna</strong></p>
+      <form class="user-form" id="user-form">
+        <label for="username">Username</label>
+        <div class="user-form-row">
+          <input id="username" name="username" type="text" maxlength="40" autocomplete="name" required>
+          <button type="submit" class="btn-quiet">Save username</button>
+        </div>
+      </form>
     </section>
   </main>
   <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>

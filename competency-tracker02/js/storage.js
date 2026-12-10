@@ -3,7 +3,32 @@
 import { MAX_SLICE_LENGTH, MAX_REVIEWER_LENGTH } from "./data.js";
 
 const KEY = "competency-tracker:v1";
+const USERNAME_KEY = "competency-tracker:username";
+const DEFAULT_USERNAME = "Makenna";
+const MAX_USERNAME_LENGTH = 40;
 const ID_PATTERN = /^[a-z0-9-]{1,40}$/i;
+
+const cleanUsername = (value) => typeof value === "string"
+  ? value.replace(/\s+/g, " ").trim().slice(0, MAX_USERNAME_LENGTH)
+  : "";
+
+export function loadUsername() {
+  try {
+    return cleanUsername(localStorage.getItem(USERNAME_KEY)) || DEFAULT_USERNAME;
+  } catch {
+    return DEFAULT_USERNAME;
+  }
+}
+
+export function saveUsername(value) {
+  const username = cleanUsername(value) || DEFAULT_USERNAME;
+  try {
+    localStorage.setItem(USERNAME_KEY, username);
+  } catch {
+    /* storage unavailable: the default remains usable for this session */
+  }
+  return username;
+}
 
 const isRealDate = (value) => {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
